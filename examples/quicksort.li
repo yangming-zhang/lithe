@@ -1,0 +1,20 @@
+// Quicksort over a list, using recursion and list concatenation.
+
+fn quicksort(xs) {
+  if (len(xs) < 2) { return xs; }
+  let pivot = xs[0];
+  let less = [];
+  let more = [];
+  for i in range(1, len(xs)) {
+    let x = xs[i];
+    if (x < pivot) {
+      push(less, x);
+    } else {
+      push(more, x);
+    }
+  }
+  return quicksort(less) + [pivot] + quicksort(more);
+}
+
+let data = [5, 2, 9, 1, 7, 3, 8, 4, 6];
+print(quicksort(data));

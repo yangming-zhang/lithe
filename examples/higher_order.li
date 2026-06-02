@@ -1,0 +1,25 @@
+// map and filter, implemented in Lithe itself using first-class functions.
+
+fn map(f, xs) {
+  let out = [];
+  for x in xs {
+    push(out, f(x));
+  }
+  return out;
+}
+
+fn filter(pred, xs) {
+  let out = [];
+  for x in xs {
+    if (pred(x)) { push(out, x); }
+  }
+  return out;
+}
+
+let nums = range(1, 11);
+
+let squares = map(fn(x) { return x * x; }, nums);
+print(squares);                              // [1, 4, 9, ... 100]
+
+let evens = filter(fn(x) { return x % 2 == 0; }, nums);
+print(evens);                                // [2, 4, 6, 8, 10]
